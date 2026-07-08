@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.detail-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.detail-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  dt {
+    font-weight: 600;
+    color: #64748b;
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+    color: #0f172a;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-list div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

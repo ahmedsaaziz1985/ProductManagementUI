@@ -1,0 +1,36 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Product Details</h1>
+      <p class="subtitle">View full product information</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/products" class="btn btn-secondary">Back to List</a>
+      @if (product) {
+        <a [routerLink]="['/products', product.id, 'edit']" class="btn btn-primary">Edit</a>
+        <button type="button" class="btn btn-danger" (click)="deleteProduct()">Delete</button>
+      }
+    </div>
+  </header>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <p class="loading">Loading product...</p>
+  } @else if (product) {
+    <div class="detail-card">
+      <dl class="detail-list">
+        <div><dt>ID</dt><dd>{{ product.id }}</dd></div>
+        <div><dt>Name</dt><dd>{{ product.name }}</dd></div>
+        <div><dt>Description</dt><dd>{{ product.description || '—' }}</dd></div>
+        <div><dt>Price</dt><dd>{{ product.price | number: '1.2-2' }} {{ product.currency }}</dd></div>
+        <div><dt>Stock</dt><dd>{{ product.stock }}</dd></div>
+        <div><dt>Currency</dt><dd>{{ product.currency }}</dd></div>
+        <div><dt>Created At</dt><dd>{{ product.createdAt | date: 'medium' }}</dd></div>
+        <div><dt>Updated At</dt><dd>{{ product.updatedAt ? (product.updatedAt | date: 'medium') : '—' }}</dd></div>
+      </dl>
+    </div>
+  }
+</div>

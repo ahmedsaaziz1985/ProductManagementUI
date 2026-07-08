@@ -1,0 +1,102 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Products</h1>
+      <p class="subtitle">Manage your product catalog</p>
+    </div>
+    <a routerLink="/products/create" class="btn btn-primary">+ Insert Product</a>
+  </header>
+
+  <div class="search-bar">
+    <label for="search">Search</label>
+    <div class="search-input-group">
+      <input
+        id="search"
+        type="text"
+        [ngModel]="searchInput"
+        (ngModelChange)="onSearchChange($event)"
+        placeholder="Search by name, currency, price, or stock..."
+      />
+      @if (searchInput) {
+        <button type="button" class="btn btn-secondary btn-sm" (click)="clearSearch()">Clear</button>
+      }
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <p class="loading">Loading products...</p>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Currency</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/products', product.id]" class="link">{{ product.name }}</a>
+              </td>
+              <td class="description">{{ product.description || '—' }}</td>
+              <td>{{ product.price | number: '1.2-2' }}</td>
+              <td>{{ product.stock }}</td>
+              <td>{{ product.currency }}</td>
+              <td>{{ product.createdAt | date: 'medium' }}</td>
+              <td class="actions">
+                <a [routerLink]="['/products', product.id, 'edit']" class="btn btn-secondary btn-sm">Update</a>
+                <button type="button" class="btn btn-danger btn-sm" (click)="deleteProduct(product)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty">
+                @if (searchTerm) {
+                  No products match "{{ searchTerm }}".
+                } @else {
+                  No products found. Click "Insert Product" to add one.
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (pagination && pagination.totalPages > 0) {
+      <div class="pagination">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          [disabled]="!pagination.hasPreviousPage"
+          (click)="goToPreviousPage()"
+        >
+          Previous
+        </button>
+        <span>
+          Page {{ pagination.pageNumber }} of {{ pagination.totalPages }}
+          ({{ pagination.totalCount }} total)
+        </span>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          [disabled]="!pagination.hasNextPage"
+          (click)="goToNextPage()"
+        >
+          Next
+        </button>
+      </div>
+    }
+  }
+</div>
