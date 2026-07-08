@@ -1,6 +1,14 @@
 <div class="app-shell">
   <nav class="app-nav">
-    <a routerLink="/products" class="brand">Product Management</a>
+    @if (authService.isAuthenticated()) {
+      <a routerLink="/products" class="brand">Product Management</a>
+      <div class="nav-actions">
+        <span class="user-email">{{ authService.getEmail() }}</span>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="logout()">Logout</button>
+      </div>
+    } @else {
+      <span class="brand">Product Management</span>
+    }
   </nav>
   <main class="app-main">
     <router-outlet />

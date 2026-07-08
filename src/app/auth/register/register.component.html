@@ -1,0 +1,55 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Register</h1>
+      <p class="subtitle">Create an account to get started</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-error">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" />
+        @if (getFieldError('email'); as err) {
+          <span class="field-error">{{ err }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+        @if (getFieldError('password'); as err) {
+          <span class="field-error">{{ err }}</span>
+        }
+        <span class="field-hint">Min 6 characters, 1 uppercase, 1 lowercase, 1 digit (e.g. Password1)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+        />
+        @if (getFieldError('confirmPassword'); as err) {
+          <span class="field-error">{{ err }}</span>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          {{ loading ? 'Creating account...' : 'Register' }}
+        </button>
+      </div>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+  </div>
+</div>
